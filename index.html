@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/mountain.jpeg" media="(min-width: 1024px)">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -71,8 +72,10 @@
       position: absolute; inset: 0;
       background:
         linear-gradient(to bottom, rgba(7,7,26,.5) 0%, rgba(7,7,26,.35) 45%, rgba(7,7,26,.9) 100%),
-        url('images/mountain.jpg') center/cover no-repeat;
+        url('images/mountain.jpeg') center/cover no-repeat;
       background-color: #1a1040; /* fallback while image loads */
+      background-size: cover;
+      background-attachment: fixed;
     }
     .hero-bg-glow {
       position: absolute; inset: 0; pointer-events: none;
@@ -207,6 +210,7 @@
     .reel-slide.active { opacity: 1; z-index: 1; }
     .reel-photo {
       position: absolute; inset: -8%; background-size: cover; background-position: center;
+      background-attachment: fixed; /* prevents jitter on mobile during Ken Burns effect */
     }
     /* gradient fallbacks per slide */
     .reel-slide:nth-child(1) .reel-photo { background-color: #1a3a2a; }
@@ -330,6 +334,13 @@
       .hero-h1 { font-size: clamp(2.2rem,9vw,3.2rem); }
       #work, #tech, #collaborate { padding-left: 1.5rem; padding-right: 1.5rem; }
       .about-strip { padding: 3.5rem 1.5rem 4rem; }
+      .hero-bg { background-attachment: scroll; } /* disable fixed on mobile for better perf */
+    }
+    @media (max-width: 375px) {
+      /* Extra small screens (iPhone SE, etc.) - ensure hero stays readable */
+      #hero { min-height: 560px; }
+      .hero-h1 { font-size: clamp(2rem,7vw,2.8rem); }
+      .btn-main, .btn-ghost { padding: .75rem 1.5rem; font-size: .85rem; }
     }
   </style>
 </head>
